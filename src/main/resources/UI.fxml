@@ -7,24 +7,54 @@
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TextArea?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.geometry.Insets?>
 
-<Scene xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iii.cherkash.Controller">
-    <AnchorPane prefHeight="610.0" prefWidth="635.0">
-    <children>
-       <MenuBar prefHeight="27.0" prefWidth="635.0">
-         <menus>
-           <Menu mnemonicParsing="false" text="File">
-             <items>
-                    <MenuItem mnemonicParsing="false" onAction="#handle_open_file" text="Открыть файл" />
-                    <MenuItem mnemonicParsing="false" onAction="#handle_close_file" text="Закрыть файл" />
-             </items>
-           </Menu>
-         </menus>
-       </MenuBar>
-       <TextArea fx:id="text_area" layoutY="27.0" prefHeight="539.0" prefWidth="635.0" />
-       <Button layoutX="220.0" layoutY="575.0" mnemonicParsing="false" onAction="#handle_prev_page" text="Назад" />
-       <Button layoutX="359.0" layoutY="575.0" mnemonicParsing="false" onAction="#handle_next_page" text="Вперёд" />
-       <Label fx:id="l_page" layoutX="318.0" layoutY="579.0" />
-    </children></AnchorPane>
+<?import javafx.scene.layout.HBox?>
+<Scene xmlns="http://javafx.com/javafx/27.0.1.1"
+       xmlns:fx="http://javafx.com/fxml/1"
+       fx:controller="iii.cherkash.Controller">
+    <BorderPane prefHeight="610.0" prefWidth="635.0">
+        <top>
+            <MenuBar>
+                <menus>
+                    <Menu mnemonicParsing="false" text="Файл">
+                        <items>
+                            <MenuItem mnemonicParsing="false" onAction="#handle_open_file" text="Открыть файл" />
+                            <MenuItem mnemonicParsing="false" onAction="#handle_close_file" text="Закрыть файл" />
+                        </items>
+                    </Menu>
+                </menus>
+            </MenuBar>
+        </top>
+
+        <center>
+            <StackPane fx:id="stack_pane">
+                <TextArea fx:id="text_area" editable="false" wrapText="true" />
+                <ImageView fx:id="image_area" preserveRatio="true"/>
+            </StackPane>
+        </center>
+
+        <bottom>
+            <StackPane>
+                <padding>
+                    <Insets top="10" bottom="10" />
+                </padding>
+
+                <HBox alignment="CENTER" spacing="10">
+                    <Button mnemonicParsing="false" onAction="#handle_prev_page" text="Назад" />
+                    <Label fx:id="l_page" text="-" />
+                    <Button mnemonicParsing="false" onAction="#handle_next_page" text="Вперёд" />
+                </HBox>
+
+                <Button StackPane.alignment="CENTER_RIGHT" fx:id="btn_change_mode" onAction="#handle_change_mode" mnemonicParsing="false" text="sel.">
+                    <StackPane.margin>
+                        <Insets right="15" />
+                    </StackPane.margin>
+                </Button>
+            </StackPane>
+        </bottom>
+    </BorderPane>
 </Scene>
